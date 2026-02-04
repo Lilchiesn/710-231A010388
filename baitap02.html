@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2: Form đăng ký - 710-231A010388</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .form-check {
+            margin: 20px 0;
+        }
+        
+        .form-check label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .form-check input {
+            width: auto;
+            margin: 0;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .user-list {
+            margin-top: 40px;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            display: none;
+        }
+        
+        .user-list h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .user-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        @media (max-width: 768px) {
+            .form-container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-code"></i> Project By TrungChien</h1>
+                    <p>Thành Nhân Trước Thành Danh</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Trang Chủ</a></li>
+                    <li><a href="baitap01.html"><i class="fas fa-shopping-cart"></i> Danh Sách Sản  Phẩm</a></li>
+                    <li><a href="baitap02.html"><i class="fas fa-user-plus"></i> Form Đăng Ký</a></li>
+                    <li><a href="baitap03.html"><i class="fas fa-clock"></i> Đồng Hồ Đếm Ngược</a></li>
+                    <li><a href="baitap14.html"><i class="fas fa-gamepad"></i> Memory Card Flip Game</a></li>
+                    <li><a href="about.html"><i class="fas fa-user"></i> Giới Thiệu</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Liên Hệ</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bài tập -->
+    <main class="main-content">
+        <div class="container">
+            <div class="exercise-container">
+                <div class="exercise-header">
+                    <h1><i class="fas fa-user-plus"></i> Bài 2: Form đăng ký người dùng</h1>
+                    <p>Xây dựng form đăng ký với validation và lưu dữ liệu vào LocalStorage.</p>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="form-container">
+                        <div class="form-header">
+                            <i class="fas fa-user-circle"></i>
+                            <h2>Đăng ký tài khoản mới</h2>
+                            <p>Vui lòng điền đầy đủ thông tin bên dưới</p>
+                        </div>
+                        
+                        <form id="registrationForm">
+                            <div class="input-group">
+                                <label for="fullName">Họ và tên *</label>
+                                <input type="text" id="fullName" placeholder="Nguyễn Văn A">
+                                <div class="error-message" id="nameError"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" placeholder="example@email.com">
+                                <div class="error-message" id="emailError"></div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="password">Mật khẩu *</label>
+                                <div class="input-with-icon">
+                                    <input type="password" id="password" placeholder="Ít nhất 8 ký tự">
+                                    <button type="button" class="password-toggle" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="error-message" id="passwordError"></div>
+                                <small style="color: #666; font-size: 0.9rem; display: block; margin-top: 5px;">
+                                    Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường và số.
+                                </small>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="confirmPassword">Xác nhận mật khẩu *</label>
+                                <div class="input-with-icon">
+                                    <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu">
+                                    <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="error-message" id="confirmPasswordError"></div>
+                            </div>
+                            
+                            <div class="form-check">
+                                <input type="checkbox" id="agreeTerms">
+                                <label for="agreeTerms">Tôi đồng ý với điều khoản sử dụng *</label>
+                                <div class="error-message" id="termsError"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn" style="width: 100%; padding: 15px; background-color: var(--primary-color); color: white; border: none; border-radius: var(--border-radius); font-size: 1.1rem; cursor: pointer;">
+                                <i class="fas fa-user-plus"></i> Đăng ký tài khoản
+                            </button>
+                        </form>
+                        
+                        <div class="form-footer">
+                            <p>Đã có tài khoản? <a href="#">Đăng nhập ngay</a></p>
+                        </div>
+                        
+                        <div id="userList" class="user-list">
+                            <h3><i class="fas fa-users"></i> Người dùng đã đăng ký</h3>
+                            <div id="usersContainer"></div>
+                            <button id="clearUsersBtn" class="btn" style="margin-top: 15px; background-color: var(--danger-color); color: white; border: none; padding: 10px 20px; border-radius: var(--border-radius); cursor: pointer;">
+                                <i class="fas fa-trash"></i> Xóa tất cả người dùng
+                            </button>
+                        </div>
+                        
+                        <div class="explanation">
+                            <h3><i class="fas fa-lightbulb"></i> Logic tư duy và giải thích:</h3>
+                            <p><strong>1. Xử lý sự kiện submit:</strong></p>
+                            <ul>
+                                <li>Ngăn chặn hành vi mặc định của form bằng <code>preventDefault()</code></li>
+                                <li>Validate từng trường trước khi xử lý dữ liệu</li>
+                                <li>Hiển thị lỗi cụ thể bên dưới mỗi trường</li>
+                            </ul>
+                            
+                            <p><strong>2. Bảo mật dữ liệu cục bộ:</strong></p>
+                            <ul>
+                                <li>Mã hóa mật khẩu bằng <code>btoa()</code> (Base64) trước khi lưu</li>
+                                <li>Không lưu mật khẩu gốc vào LocalStorage</li>
+                                <li>Giới hạn số lượng bản ghi lưu trữ</li>
+                                <li>Xóa dữ liệu cũ khi vượt quá giới hạn</li>
+                            </ul>
+                            
+                            <p><strong>3. Validation chi tiết:</strong></p>
+                            <ul>
+                                <li>Email: Sử dụng regex kiểm tra định dạng</li>
+                                <li>Mật khẩu: Ít nhất 8 ký tự, có chữ hoa, chữ thường và số</li>
+                                <li>Xác nhận mật khẩu: Phải khớp với mật khẩu đã nhập</li>
+                                <li>Điều khoản: Phải được chấp nhận</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="index.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const togglePassword = document.getElementById('togglePassword');
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const userList = document.getElementById('userList');
+            const usersContainer = document.getElementById('usersContainer');
+            const clearUsersBtn = document.getElementById('clearUsersBtn');
+            
+            // Hiển thị/ẩn mật khẩu
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            // Tải danh sách người dùng từ LocalStorage
+            loadUsers();
+            
+            // Xử lý submit form
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Reset errors
+                clearErrors();
+                
+                // Lấy giá trị từ form
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const agreeTerms = document.getElementById('agreeTerms').checked;
+                
+                // Validate form
+                let isValid = true;
+                
+                // Validate họ tên
+                if (!fullName) {
+                    showError('nameError', 'Vui lòng nhập họ và tên');
+                    isValid = false;
+                } else if (fullName.length < 2) {
+                    showError('nameError', 'Họ tên phải có ít nhất 2 ký tự');
+                    isValid = false;
+                }
+                
+                // Validate email
+                if (!email) {
+                    showError('emailError', 'Vui lòng nhập email');
+                    isValid = false;
+                } else if (!validateEmail(email)) {
+                    showError('emailError', 'Email không hợp lệ');
+                    isValid = false;
+                }
+                
+                // Validate mật khẩu
+                if (!password) {
+                    showError('passwordError', 'Vui lòng nhập mật khẩu');
+                    isValid = false;
+                } else if (!validatePassword(password)) {
+                    showError('passwordError', 'Mật khẩu phải có ít nhất 8 ký tự, bao gồm chữ hoa, chữ thường và số');
+                    isValid = false;
+                }
+                
+                // Validate xác nhận mật khẩu
+                if (!confirmPassword) {
+                    showError('confirmPasswordError', 'Vui lòng xác nhận mật khẩu');
+                    isValid = false;
+                } else if (password !== confirmPassword) {
+                    showError('confirmPasswordError', 'Mật khẩu xác nhận không khớp');
+                    isValid = false;
+                }
+                
+                // Validate điều khoản
+                if (!agreeTerms) {
+                    showError('termsError', 'Vui lòng đồng ý với điều khoản sử dụng');
+                    isValid = false;
+                }
+                
+                // Nếu form hợp lệ
+                if (isValid) {
+                    // Tạo đối tượng user
+                    const user = {
+                        id: Date.now(), // ID duy nhất
+                        fullName: fullName,
+                        email: email,
+                        // Mã hóa mật khẩu bằng Base64 (chỉ demo)
+                        password: btoa(password),
+                        registeredAt: new Date().toISOString()
+                    };
+                    
+                    // Lưu user vào LocalStorage
+                    if (saveUser(user)) {
+                        // Hiển thị thông báo thành công
+                        showAlert('Đăng ký thành công! Thông tin đã được lưu.', 'success');
+                        
+                        // Reset form
+                        form.reset();
+                        
+                        // Tải lại danh sách người dùng
+                        loadUsers();
+                        
+                        // Hiển thị danh sách người dùng
+                        userList.style.display = 'block';
+                    }
+                }
+            });
+            
+            // Xóa tất cả người dùng
+            clearUsersBtn.addEventListener('click', function() {
+                if (confirm('Bạn có chắc chắn muốn xóa tất cả người dùng?')) {
+                    localStorage.removeItem('registeredUsers');
+                    usersContainer.innerHTML = '<p>Chưa có người dùng nào đăng ký.</p>';
+                    userList.style.display = 'none';
+                    showAlert('Đã xóa tất cả người dùng!', 'success');
+                }
+            });
+            
+            // Hàm hiển thị lỗi
+            function showError(elementId, message) {
+                const errorElement = document.getElementById(elementId);
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+                errorElement.style.color = 'var(--danger-color)';
+                errorElement.style.fontSize = '0.9rem';
+                errorElement.style.marginTop = '5px';
+            }
+            
+            // Hàm xóa tất cả lỗi
+            function clearErrors() {
+                const errorElements = document.querySelectorAll('.error-message');
+                errorElements.forEach(element => {
+                    element.textContent = '';
+                    element.style.display = 'none';
+                });
+            }
+            
+            // Hàm lưu user vào LocalStorage
+            function saveUser(user) {
+                // Lấy danh sách user hiện tại từ LocalStorage
+                let users = getFromLocalStorage('registeredUsers') || [];
+                
+                // Kiểm tra email đã tồn tại chưa
+                const emailExists = users.some(existingUser => existingUser.email === user.email);
+                if (emailExists) {
+                    showAlert('Email này đã được đăng ký!', 'warning');
+                    return false;
+                }
+                
+                // Giới hạn số lượng user lưu trữ (tối đa 20)
+                if (users.length >= 20) {
+                    users.shift(); // Xóa user cũ nhất
+                }
+                
+                // Thêm user mới
+                users.push(user);
+                
+                // Lưu lại vào LocalStorage
+                saveToLocalStorage('registeredUsers', users);
+                
+                return true;
+            }
+            
+            // Hàm tải danh sách user
+            function loadUsers() {
+                const users = getFromLocalStorage('registeredUsers') || [];
+                
+                if (users.length === 0) {
+                    usersContainer.innerHTML = '<p>Chưa có người dùng nào đăng ký.</p>';
+                    userList.style.display = 'none';
+                    return;
+                }
+                
+                // Hiển thị danh sách user
+                usersContainer.innerHTML = users.map(user => `
+                    <div class="user-item" data-id="${user.id}">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong>${user.fullName}</strong>
+                                <p style="margin: 5px 0; color: #666;">${user.email}</p>
+                                <small style="color: #999;">Đăng ký: ${new Date(user.registeredAt).toLocaleDateString('vi-VN')}</small>
+                            </div>
+                            <button class="delete-user-btn" style="background: none; border: none; color: var(--danger-color); cursor: pointer; font-size: 1.2rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                userList.style.display = 'block';
+                
+                // Xử lý sự kiện xóa user
+                usersContainer.addEventListener('click', function(e) {
+                    if (e.target.closest('.delete-user-btn')) {
+                        const userItem = e.target.closest('.user-item');
+                        const userId = parseInt(userItem.dataset.id);
+                        
+                        if (confirm('Bạn có chắc chắn muốn xóa người dùng này?')) {
+                            deleteUser(userId);
+                            userItem.remove();
+                            showAlert('Đã xóa người dùng!', 'success');
+                            
+                            // Nếu không còn user nào, ẩn danh sách
+                            const remainingUsers = document.querySelectorAll('.user-item');
+                            if (remainingUsers.length === 0) {
+                                usersContainer.innerHTML = '<p>Chưa có người dùng nào đăng ký.</p>';
+                                userList.style.display = 'none';
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Hàm xóa user
+            function deleteUser(userId) {
+                let users = getFromLocalStorage('registeredUsers') || [];
+                users = users.filter(user => user.id !== userId);
+                saveToLocalStorage('registeredUsers', users);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Đồng hồ đếm ngược - 710-231A010388</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .countdown-container {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius);
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .countdown-display {
+            font-size: 4rem;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            margin: 30px 0;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .countdown-warning {
+            color: #ffcc00;
+            animation: pulse 1s infinite;
+        }
+        
+        .countdown-danger {
+            color: #ff3333;
+            animation: pulse 0.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .control-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        
+        .start-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .pause-btn {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .reset-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .set-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .time-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .time-input {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .time-input label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: white;
+            opacity: 0.9;
+        }
+        
+        .time-input input {
+            width: 80px;
+            padding: 10px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: white;
+            width: 100%;
+            transition: width 1s linear;
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-content h2 {
+            color: var(--danger-color);
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .countdown-display {
+                font-size: 3rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-code"></i> Project By TrungChien</h1>
+                    <p>Thành Nhân Trước Thành Danh</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Trang Chủ</a></li>
+                    <li><a href="baitap01.html"><i class="fas fa-shopping-cart"></i> Danh Sách Sản  Phẩm</a></li>
+                    <li><a href="baitap02.html"><i class="fas fa-user-plus"></i> Form Đăng Ký</a></li>
+                    <li><a href="baitap03.html"><i class="fas fa-clock"></i> Đồng Hồ Đếm Ngược</a></li>
+                    <li><a href="baitap14.html"><i class="fas fa-gamepad"></i> Memory Card Flip Game</a></li>
+                    <li><a href="about.html"><i class="fas fa-user"></i> Giới Thiệu</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Liên Hệ</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bài tập -->
+    <main class="main-content">
+        <div class="container">
+            <div class="exercise-container">
+                <div class="exercise-header">
+                    <h1><i class="fas fa-clock"></i> Bài 3: Đồng hồ đếm ngược</h1>
+                    <p>Tạo đồng hồ đếm ngược từ 10 phút, hiển thị thời gian còn lại dưới dạng MM:SS.</p>
+                </div>
+                
+                <div class="exercise-content">
+                    <div class="countdown-container">
+                        <h2 class="countdown-title">Thời gian còn lại</h2>
+                        <div id="countdownDisplay" class="countdown-display">10:00</div>
+                        
+                        <div class="progress-container">
+                            <div id="progressBar" class="progress-bar"></div>
+                        </div>
+                        
+                        <div class="time-inputs">
+                            <div class="time-input">
+                                <label for="minutesInput">Phút</label>
+                                <input type="number" id="minutesInput" min="0" max="60" value="10">
+                            </div>
+                            <div class="time-input">
+                                <label for="secondsInput">Giây</label>
+                                <input type="number" id="secondsInput" min="0" max="59" value="0">
+                            </div>
+                        </div>
+                        
+                        <div class="controls">
+                            <button id="startBtn" class="control-btn start-btn">
+                                <i class="fas fa-play"></i> Bắt đầu
+                            </button>
+                            <button id="pauseBtn" class="control-btn pause-btn">
+                                <i class="fas fa-pause"></i> Tạm dừng
+                            </button>
+                            <button id="resetBtn" class="control-btn reset-btn">
+                                <i class="fas fa-redo"></i> Đặt lại
+                            </button>
+                            <button id="setTimeBtn" class="control-btn set-btn">
+                                <i class="fas fa-clock"></i> Đặt thời gian
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="explanation">
+                        <h3><i class="fas fa-lightbulb"></i> Logic tư duy và giải thích:</h3>
+                        <p><strong>1. Xử lý interval để tránh memory leak:</strong></p>
+                        <ul>
+                            <li>Luôn lưu reference của <code>setInterval</code> vào biến để có thể dừng nó sau này</li>
+                            <li>Dừng interval trước khi tạo interval mới (tránh multiple intervals)</li>
+                            <li>Dừng interval khi component unmount (trong Single Page Application)</li>
+                            <li>Dừng interval khi trang bị đóng (sử dụng <code>beforeunload</code> event)</li>
+                            <li>Sử dụng <code>clearInterval</code> ngay khi hết thời gian để giải phóng tài nguyên</li>
+                        </ul>
+                        
+                        <p><strong>2. Tích hợp với Domain/Hosting khi deploy:</strong></p>
+                        <ul>
+                            <li>Sử dụng thời gian server thay vì client để tránh sai lệch do điều chỉnh đồng hồ máy tính</li>
+                            <li>Gọi API thời gian server khi bắt đầu và tính toán dựa trên đó</li>
+                            <li>Ví dụ với GitHub Pages (static hosting): cần tích hợp với service thời gian bên ngoài</li>
+                            <li>Có thể sử dụng APIs như: <code>worldtimeapi.org</code>, <code>timeapi.io</code>, hoặc <code>Date.now()</code> từ server-side nếu có</li>
+                            <li>Trong trường hợp này (demo), sử dụng thời gian client nhưng trong thực tế nên đồng bộ với server</li>
+                        </ul>
+                        
+                        <p><strong>3. Tối ưu hiệu suất:</strong></p>
+                        <ul>
+                            <li>Sử dụng <code>requestAnimationFrame</code> thay vì <code>setInterval</code> cho animation mượt mà</li>
+                            <li>Tránh thao tác DOM quá nhiều trong mỗi tick (chỉ cập nhật khi cần thiết)</li>
+                            <li>Throttle các sự kiện resize/scroll nếu có liên quan</li>
+                            <li>Web Workers cho tính toán nặng (nếu cần)</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="index.html" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal khi hết thời gian -->
+    <div id="timeUpModal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-hourglass-end"></i> Hết thời gian!</h2>
+            <p>Đồng hồ đếm ngược đã kết thúc.</p>
+            <button id="closeModalBtn" class="btn" style="margin-top: 20px; background-color: var(--primary-color); color: white; padding: 10px 20px; border: none; border-radius: var(--border-radius); cursor: pointer;">
+                <i class="fas fa-check"></i> OK
+            </button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const countdownDisplay = document.getElementById('countdownDisplay');
+            const progressBar = document.getElementById('progressBar');
+            const startBtn = document.getElementById('startBtn');
+            const pauseBtn = document.getElementById('pauseBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const setTimeBtn = document.getElementById('setTimeBtn');
+            const minutesInput = document.getElementById('minutesInput');
+            const secondsInput = document.getElementById('secondsInput');
+            const timeUpModal = document.getElementById('timeUpModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            
+            // Variables
+            let countdownInterval = null;
+            let totalSeconds = 600; // 10 phút = 600 giây
+            let remainingSeconds = totalSeconds;
+            let isRunning = false;
+            let startTime = null;
+            
+            // Update display
+            updateDisplay();
+            
+            // Start button
+            startBtn.addEventListener('click', function() {
+                if (!isRunning) {
+                    startCountdown();
+                }
+            });
+            
+            // Pause button
+            pauseBtn.addEventListener('click', function() {
+                if (isRunning) {
+                    pauseCountdown();
+                }
+            });
+            
+            // Reset button
+            resetBtn.addEventListener('click', function() {
+                resetCountdown();
+            });
+            
+            // Set time button
+            setTimeBtn.addEventListener('click', function() {
+                setCustomTime();
+            });
+            
+            // Close modal button
+            closeModalBtn.addEventListener('click', function() {
+                timeUpModal.style.display = 'none';
+            });
+            
+            // Handle input changes
+            minutesInput.addEventListener('change', function() {
+                validateTimeInputs();
+            });
+            
+            secondsInput.addEventListener('change', function() {
+                validateTimeInputs();
+            });
+            
+            // Countdown functions
+            function startCountdown() {
+                if (isRunning) return;
+                
+                isRunning = true;
+                startTime = Date.now();
+                
+                // Clear any existing interval
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                }
+                
+                // Start new interval
+                countdownInterval = setInterval(updateCountdown, 1000);
+                
+                // Update button states
+                updateButtonStates();
+            }
+            
+            function updateCountdown() {
+                // Calculate elapsed time based on actual time passed
+                const now = Date.now();
+                const elapsedSeconds = Math.floor((now - startTime) / 1000);
+                
+                remainingSeconds = totalSeconds - elapsedSeconds;
+                
+                if (remainingSeconds <= 0) {
+                    remainingSeconds = 0;
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                    isRunning = false;
+                    showTimeUpModal();
+                }
+                
+                updateDisplay();
+                updateProgressBar();
+                applyTimeBasedStyles();
+            }
+            
+            function pauseCountdown() {
+                isRunning = false;
+                
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                }
+                
+                // Update button states
+                updateButtonStates();
+            }
+            
+            function resetCountdown() {
+                isRunning = false;
+                
+                if (countdownInterval) {
+                    clearInterval(countdownInterval);
+                    countdownInterval = null;
+                }
+                
+                // Reset to default time (10 minutes)
+                totalSeconds = 600;
+                remainingSeconds = totalSeconds;
+                minutesInput.value = 10;
+                secondsInput.value = 0;
+                
+                updateDisplay();
+                updateProgressBar();
+                applyTimeBasedStyles();
+                updateButtonStates();
+            }
+            
+            function setCustomTime() {
+                if (isRunning) {
+                    if (!confirm('Đồng hồ đang chạy. Bạn có muốn dừng và đặt thời gian mới?')) {
+                        return;
+                    }
+                    pauseCountdown();
+                }
+                
+                const minutes = parseInt(minutesInput.value) || 0;
+                const seconds = parseInt(secondsInput.value) || 0;
+                
+                totalSeconds = (minutes * 60) + seconds;
+                
+                // Validate
+                if (totalSeconds <= 0) {
+                    showAlert('Thời gian phải lớn hơn 0!', 'warning');
+                    totalSeconds = 600; // Reset to 10 minutes
+                    minutesInput.value = 10;
+                    secondsInput.value = 0;
+                }
+                
+                remainingSeconds = totalSeconds;
+                updateDisplay();
+                updateProgressBar();
+                applyTimeBasedStyles();
+                
+                showAlert(`Đã đặt thời gian: ${minutes} phút ${seconds} giây`, 'success');
+            }
+            
+            function updateDisplay() {
+                const minutes = Math.floor(remainingSeconds / 60);
+                const seconds = remainingSeconds % 60;
+                
+                // Format as MM:SS
+                countdownDisplay.textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            function updateProgressBar() {
+                const progressPercentage = (remainingSeconds / totalSeconds) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+                
+                // Change color based on progress
+                if (progressPercentage <= 10) {
+                    progressBar.style.backgroundColor = '#ff3333';
+                } else if (progressPercentage <= 30) {
+                    progressBar.style.backgroundColor = '#ffcc00';
+                } else {
+                    progressBar.style.backgroundColor = 'white';
+                }
+            }
+            
+            function applyTimeBasedStyles() {
+                // Remove all time-based classes
+                countdownDisplay.classList.remove('countdown-warning', 'countdown-danger');
+                
+                // Apply classes based on remaining time
+                if (remainingSeconds <= 60 && remainingSeconds > 10) {
+                    // Dưới 1 phút
+                    countdownDisplay.classList.add('countdown-warning');
+                } else if (remainingSeconds <= 10) {
+                    // Dưới 10 giây
+                    countdownDisplay.classList.add('countdown-danger');
+                }
+            }
+            
+            function updateButtonStates() {
+                if (isRunning) {
+                    startBtn.disabled = true;
+                    pauseBtn.disabled = false;
+                    startBtn.style.opacity = '0.6';
+                    pauseBtn.style.opacity = '1';
+                } else {
+                    startBtn.disabled = false;
+                    pauseBtn.disabled = remainingSeconds === 0;
+                    startBtn.style.opacity = '1';
+                    pauseBtn.style.opacity = remainingSeconds === 0 ? '0.6' : '1';
+                }
+            }
+            
+            function showTimeUpModal() {
+                timeUpModal.style.display = 'flex';
+                
+                // Play sound (if needed)
+                // const audio = new Audio('time-up-sound.mp3');
+                // audio.play().catch(e => console.log('Audio play failed:', e));
+                
+                // Vibrate (if supported)
+                if (navigator.vibrate) {
+                    navigator.vibrate([200, 100, 200, 100, 200]);
+                }
+            }
+            
+            function validateTimeInputs() {
+                let minutes = parseInt(minutesInput.value) || 0;
+                let seconds = parseInt(secondsInput.value) || 0;
+                
+                // Ensure seconds are between 0 and 59
+                if (seconds < 0) seconds = 0;
+                if (seconds > 59) seconds = 59;
+                
+                // Ensure minutes are reasonable
+                if (minutes < 0) minutes = 0;
+                if (minutes > 120) minutes = 120; // Max 2 hours
+                
+                minutesInput.value = minutes;
+                secondsInput.value = seconds;
+            }
+            
+            // Initialize
+            updateButtonStates();
+            applyTimeBasedStyles();
+        });
+    </script>
+</body>
+</html>

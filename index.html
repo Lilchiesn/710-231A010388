@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>710-231A010388 - Bài Tập Thực Hành JavaScript</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-code"></i> Project By TrungChien</h1>
+                    <p>Thành Nhân Trước Thành Danh</p>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Trang Chủ</a></li>
+                    <li><a href="baitap01.html"><i class="fas fa-shopping-cart"></i> Danh Sách Sản  Phẩm</a></li>
+                    <li><a href="baitap02.html"><i class="fas fa-user-plus"></i> Form Đăng Ký</a></li>
+                    <li><a href="baitap03.html"><i class="fas fa-clock"></i> Đồng Hồ Đếm Ngược</a></li>
+                    <li><a href="baitap14.html"><i class="fas fa-gamepad"></i> Memory Card Flip Game</a></li>
+                    <li><a href="about.html"><i class="fas fa-user"></i> Giới Thiệu</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Liên Hệ</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>ĐỀ THI KẾT THÚC HỌC PHẦN “LẬP TRÌNH WEB” - ĐỀ SỐ 1</h1>
+                    <p class="subtitle">Tổng hợp 3 bài tập thực hành và Bài tập 14 (Memory Card Game)</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <h3>4</h3>
+                            <p>Bài câu hỏi lý thuyết</p>
+                        </div>
+                        <div class="stat">
+                            <h3>4</h3>
+                            <p>Bài Tập thực hành</p>
+                        </div>
+                        <div class="stat">
+                            <h3>GitHub</h3>
+                            <p>Deploy</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-buttons">
+                        <a href="#baitap" class="btn-primary">Xem Bài Tập</a>
+                        <a href="baitap14.html" class="btn-secondary">Chơi Game</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/avatar.jpg" alt="Avatar" class="avatar">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- PHẦN 1: LÝ THUYẾT -->
+            <section id="baitap" class="exercises-intro">
+                <h2><i class="fas fa-laptop-code"></i> Các Câu Trả Lời Lý Thuyết</h2>
+                <p class="section-description">Tổng hợp 4 câu hỏi lý thuyết từ đề thi</p>
+            <!-- Câu 1 -->
+            <div class="theory-item">
+                <h3>1. So sánh position: relative và position: absolute trong CSS</h3>
+                <p>
+                    <strong>position: relative</strong> định vị phần tử dựa trên vị trí ban đầu của nó trong layout.
+                    Khi sử dụng top, left, right, bottom thì phần tử sẽ dịch chuyển nhưng vẫn giữ chỗ trong luồng trang.
+                </p>
+                <p>
+                    <strong>position: absolute</strong> định vị phần tử theo phần tử cha gần nhất có position khác static.
+                    Nếu không có, nó sẽ bám theo thẻ body và bị loại khỏi luồng layout.
+                </p>
+                <p>
+                    <strong>Ứng dụng thực tế:</strong> relative thường dùng để làm mốc cho absolute (icon, badge, popup).
+                    absolute dùng cho modal, tooltip, menu dropdown.
+                </p>
+                <p>
+                    Trong responsive layout, absolute cần cẩn thận vì dễ vỡ giao diện trên màn hình nhỏ.
+                    Khi deploy lên hosting, CSS position hoạt động giống nhau trên mọi server,
+                    nhưng cần kiểm tra hiển thị trên nhiều thiết bị khác nhau.
+                </p>
+            </div>
+
+            <!-- Câu 2 -->
+            <div class="theory-item">
+                <h3>2. Quy trình đăng ký domain và cấu hình hosting cho website JavaScript</h3>
+                <p>
+                    Quy trình gồm các bước: đăng ký domain → chọn hosting → trỏ DNS domain về hosting → upload source code.
+                </p>
+                <p>
+                    <strong>DNS</strong> có nhiệm vụ chuyển tên miền (ví dụ example.com) thành địa chỉ IP của server.
+                    Nếu cấu hình DNS sai, website sẽ không truy cập được.
+                </p>
+                <p>
+                    Một số nền tảng deploy website JavaScript không cần server riêng:
+                </p>
+                <ul>
+                    <li>GitHub Pages: miễn phí, dễ dùng, phù hợp website tĩnh</li>
+                    <li>Netlify: hỗ trợ deploy tự động, custom domain, HTTPS</li>
+                </ul>
+                <p>
+                    <strong>Rủi ro bảo mật:</strong> nếu cấu hình DNS hoặc quyền repo sai có thể bị chiếm quyền domain,
+                    lộ mã nguồn hoặc bị tấn công phishing.
+                </p>
+            </div>
+
+            <!-- Câu 3 -->
+            <div class="theory-item">
+                <h3>3. So sánh let, const và var trong JavaScript</h3>
+                <p>
+                    <strong>var</strong> có scope là function, hỗ trợ hoisting nhưng dễ gây lỗi ghi đè biến.
+                </p>
+                <p>
+                    <strong>let</strong> và <strong>const</strong> có scope là block, an toàn hơn, không bị truy cập trước khi khai báo.
+                </p>
+                <p>
+                    <strong>Ví dụ lỗi thường gặp:</strong> sử dụng biến let trước khi khai báo sẽ gây ReferenceError.
+                </p>
+                <p>
+                    Khi debug, có thể dùng <strong>Chrome DevTools</strong> để:
+                </p>
+                <ul>
+                    <li>Kiểm tra lỗi trong tab Console</li>
+                    <li>Đặt breakpoint trong tab Sources</li>
+                    <li>Xem giá trị biến theo từng bước chạy</li>
+                </ul>
+            </div>
+            <!-- Câu 4 -->
+            <div class="theory-item">
+                <h3>4. DOM trong JavaScript và xử lý sự kiện (Event)</h3>
+                <p>
+                    <strong>DOM (Document Object Model)</strong> là mô hình dạng cây biểu diễn toàn bộ cấu trúc HTML.
+                    JavaScript thông qua DOM có thể truy cập, thay đổi nội dung, style và hành vi của các phần tử trên trang web.
+                </p>
+                <p>
+                    Một số phương thức thao tác DOM thường dùng:
+                </p>
+                <ul>
+                    <li><code>document.getElementById()</code></li>
+                    <li><code>document.querySelector()</code></li>
+                    <li><code>document.querySelectorAll()</code></li>
+                </ul>
+                <p>
+                    <strong>Event</strong> là các sự kiện xảy ra khi người dùng tương tác với website như click, submit,
+                    change, keyup. JavaScript sử dụng event để xử lý hành động của người dùng.
+                </p>
+                <p>
+                    Ví dụ: khi người dùng click vào nút, JavaScript sẽ bắt sự kiện click và thực hiện hàm xử lý tương ứng.
+                </p>
+                <p>
+                    Việc sử dụng DOM và Event giúp website trở nên tương tác, động và thân thiện với người dùng,
+                    đặc biệt quan trọng trong các website JavaScript thuần.
+                </p>
+            </div>
+        </section>
+
+            <!-- Giới thiệu bài tập -->
+            <section id="baitap" class="exercises-intro">
+                <h2><i class="fas fa-laptop-code"></i> Các Bài Tập Thực Hành</h2>
+                <p class="section-description">Tổng hợp 3 bài tập thực hành JavaScript từ đề thi</p>
+                
+                <div class="exercises-grid">
+                    <div class="exercise-card">
+                        <div class="exercise-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Bài 1: Danh sách sản phẩm</h3>
+                        <p>Hiển thị danh sách sản phẩm từ mảng JavaScript với chức năng tìm kiếm theo tên sản phẩm.</p>
+                        <ul class="exercise-features">
+                            <li><i class="fas fa-check"></i> Sử dụng Flexbox/Grid responsive</li>
+                            <li><i class="fas fa-check"></i> Tìm kiếm không phân biệt hoa thường</li>
+                            <li><i class="fas fa-check"></i> Hiển thị thông báo lỗi</li>
+                        </ul>
+                        <a href="baitap01.html" class="btn">Xem Bài Tập</a>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <div class="exercise-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h3>Bài 2: Form đăng ký</h3>
+                        <p>Xây dựng form đăng ký với validation và lưu dữ liệu vào LocalStorage.</p>
+                        <ul class="exercise-features">
+                            <li><i class="fas fa-check"></i> Validate email hợp lệ</li>
+                            <li><i class="fas fa-check"></i> Mật khẩu 8 ký tự (hoa/thường/số)</li>
+                            <li><i class="fas fa-check"></i> Lưu dữ liệu LocalStorage</li>
+                        </ul>
+                        <a href="baitap02.html" class="btn">Xem Bài Tập</a>
+                    </div>
+                    
+                    <div class="exercise-card">
+                        <div class="exercise-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Bài 3: Đồng hồ đếm ngược</h3>
+                        <p>Tạo đồng hồ đếm ngược từ 10 phút với hiệu ứng khi thời gian dưới 1 phút.</p>
+                        <ul class="exercise-features">
+                            <li><i class="fas fa-check"></i> Hiển thị MM:SS</li>
+                            <li><i class="fas fa-check"></i> Animation khi < 1 phút</li>
+                            <li><i class="fas fa-check"></i> Modal alert khi hết giờ</li>
+                        </ul>
+                        <a href="baitap03.html" class="btn">Xem Bài Tập</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Bài tập 14 -->
+            <section class="baitap14-section">
+                <div class="baitap14-content">
+                    <div class="baitap14-text">
+                        <h2><i class="fas fa-gamepad"></i> Bài 14: Memory Card Flip Game</h2>
+                        <p>Game ghép đôi thẻ với 8 thẻ (4 cặp). Thẻ lật khi click, nếu khớp thì giữ nguyên, không khớp thì lật lại.</p>
+                        <ul class="features-list">
+                            <li><i class="fas fa-check-circle"></i> HTML semantic + grid layout</li>
+                            <li><i class="fas fa-check-circle"></i> CSS: Flip animation 3D, responsive</li>
+                            <li><i class="fas fa-check-circle"></i> JS: Shuffle cards, logic flip/check match</li>
+                            <li><i class="fas fa-check-circle"></i> Đếm số lượt click và thông báo thắng</li>
+                        </ul>
+                        <a href="baitap14.html" class="btn-primary">Chơi Game Ngay</a>
+                    </div>
+                    <div class="baitap14-preview">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=400&h=300&fit=crop" alt="Memory Game Preview">
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-code"></i> 710-231A010388</h3>
+                    <p>Bài Tập Thực Hành JavaScript</p>
+
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Bài tập</h3>
+                    <ul>
+                        <li><a href="baitap01.html">Bài 1: Danh sách SP</a></li>
+                        <li><a href="baitap02.html">Bài 2: Form đăng ký</a></li>
+                        <li><a href="baitap03.html">Bài 3: Đồng hồ</a></li>
+                        <li><a href="baitap14.html">Bài 14: Memory Game</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Liên kết</h3>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="about.html">Giới thiệu</a></li>
+                        <li><a href="contact.html">Liên hệ</a></li>
+                        <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
